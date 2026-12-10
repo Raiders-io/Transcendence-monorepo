@@ -50,14 +50,10 @@ cat << EOF > tmp
 		proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host \$http_host;
 		proxy_set_header X-Forwarded-Proto \$scheme;
-		allow 172.0.0.0/8;
-		deny all;
 	}
 
 	location /nginx_status {
 		stub_status on;
-		allow 172.0.0.0/8;
-		deny all;
 	}
 #__END_MONITORING_TOOLS__
 EOF

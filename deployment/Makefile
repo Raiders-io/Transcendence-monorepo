@@ -23,7 +23,7 @@ rebuild:
 	$(COMPOSE_MON) up -d --build --force-recreate --remove-orphans
 	@$(MAKE) print-url
 
-$(NAME): env network
+$(NAME): env network monitoring
 	@$(MAKE) build-Frontend
 	$(COMPOSE_MON) up -d --remove-orphans
 	@$(MAKE) print-url
