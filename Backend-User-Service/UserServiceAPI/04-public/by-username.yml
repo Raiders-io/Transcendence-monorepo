@@ -1,0 +1,31 @@
+info:
+  name: Profile by username
+  type: http
+  seq: 9
+  tags:
+  - public
+http:
+  method: GET
+  url: '{{baseUrl}}/u/{{username}}'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("PublicUser", function() {
+        ["id","username","firstname","lastname","bio","currentStreak","longestStreak","lessonsCompletedCount","friendsCount","avatarUpdatedAt","backgroundUpdatedAt"]
+          .forEach(function(k) { expect(res.body).to.have.property(k); });
+        expect(res.body).to.not.have.property("lastExamDate");
+        expect(res.body).to.not.have.property("streakDoneToday");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/u/{{username}}`
+
+  Auth: none. Expected status: 200.

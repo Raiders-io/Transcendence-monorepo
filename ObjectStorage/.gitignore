@@ -1,0 +1,46 @@
+# Dependencies and AdonisJS build
+node_modules
+build
+tmp/*
+!tmp/.gitkeep
+
+# Secrets
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+# Frontend assets compiled code
+public/assets
+
+# Build tools specific
+npm-debug.log
+yarn-error.log
+
+# Editors specific
+.fleet
+.idea
+.vscode
+
+# Platform specific
+.DS_Store
+
+# Garage Specific
+garage-data
+
+# Ignore AWS CLI credentials file, which may contain real credentials
+.aws/credentials
+.awsrc
+
+# Folders for backup data, which may contain real credentials
+postgresql-data
+backup_db-data.tar
+backup_db-data
+backup_storage-data.tar
+backup_storage-data
+backup_storage-meta.tar
+backup_storage-meta
+# Volumes associated with the project, which may contain real credentials
+volume_db-data
+volume_storage-data
+volume_storage-meta

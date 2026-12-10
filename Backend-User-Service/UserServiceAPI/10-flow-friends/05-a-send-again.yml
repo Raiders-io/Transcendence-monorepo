@@ -1,0 +1,31 @@
+info:
+  name: A sends again (409 pending)
+  type: http
+  seq: 5
+  tags:
+  - flow
+  - friends
+  - negative
+http:
+  method: POST
+  url: '{{baseUrl}}/me/friends/requests/{{friendId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '409'
+  scripts:
+  - type: tests
+    code: |-
+      test("error code is E_FRIEND_REQUEST_ALREADY_PENDING", function() {
+        expect(JSON.stringify(res.body)).to.include("E_FRIEND_REQUEST_ALREADY_PENDING");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{baseUrl}}/me/friends/requests/{{friendId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 409.

@@ -1,0 +1,35 @@
+info:
+  name: Search users - literal underscore
+  type: http
+  seq: 5
+  tags:
+  - public
+  - search
+http:
+  method: GET
+  url: '{{baseUrl}}/search?query=user_'
+  params:
+  - name: query
+    value: user_
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("prefix respected", function() {
+        res.body.data.forEach(function(u) { expect(u.username.indexOf("user_")).to.equal(0); });
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 200.
+
+  `_` is escaped: it must not act as a SQL wildcard.

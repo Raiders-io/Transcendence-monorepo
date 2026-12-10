@@ -1,0 +1,28 @@
+info:
+  name: Search users - page 0 (422)
+  type: http
+  seq: 7
+  tags:
+  - public
+  - search
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/search?page=0'
+  params:
+  - name: page
+    value: '0'
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '422'
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 422.

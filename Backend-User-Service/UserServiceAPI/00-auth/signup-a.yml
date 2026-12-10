@@ -1,0 +1,41 @@
+info:
+  name: Signup A
+  type: http
+  seq: 1
+  tags:
+  - auth
+  - setup
+http:
+  method: POST
+  url: '{{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/signup'
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{email}}",
+        "password": "{{password}}",
+        "passwordConfirmation": "{{password}}"
+      }
+  auth:
+    type: none
+runtime:
+  scripts:
+  - type: after-response
+    code: |-
+      const b = res.body || {};
+      const d = (b && b.data) ? b.data : b;
+      const t = d.token || d.accessToken || d.access_token || (d.tokens && (d.tokens.accessToken || d.tokens.access_token));
+      if (t) { bru.setEnvVar("token", t); } else { console.warn("No token found in signup response: adapt this script to the real response shape."); }
+  - type: tests
+    code: |-
+      test("account created or already exists", function() {
+        expect(res.status).to.be.within(200, 409);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/signup`
+
+  Auth: none. Expected status: see tests.
+
+  Creates user A. A 409 is tolerated if the account already exists (in that case a login is needed to get the token).

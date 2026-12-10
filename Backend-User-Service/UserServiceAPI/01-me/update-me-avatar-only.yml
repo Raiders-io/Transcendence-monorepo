@@ -1,0 +1,37 @@
+info:
+  name: Update Me - avatar only
+  type: http
+  seq: 6
+  tags:
+  - me
+  - assets
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: multipart-form
+    data:
+    - name: avatar
+      type: file
+      value:
+      - fixtures/avatar.png
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("avatarUpdatedAt set", function() {
+        expect(res.body.avatarUpdatedAt).to.not.equal(null);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

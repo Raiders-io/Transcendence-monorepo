@@ -1,0 +1,34 @@
+info:
+  name: Search finds the user
+  type: http
+  seq: 6
+  tags:
+  - flow
+  - profile
+http:
+  method: GET
+  url: '{{baseUrl}}/search?query={{rndUsername}}'
+  params:
+  - name: query
+    value: '{{rndUsername}}'
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("found", function() {
+        expect(res.body.data.length).to.equal(1);
+        expect(res.body.data[0].username).to.equal(bru.getVar("rndUsername"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 200.

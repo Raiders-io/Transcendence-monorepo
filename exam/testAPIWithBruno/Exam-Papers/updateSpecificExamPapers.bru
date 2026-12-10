@@ -1,0 +1,36 @@
+meta {
+  name: updateSpecificExamPapers
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/exam-papers/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: [examPaperId]
+}
+
+body:json {
+  {
+    "answers": [
+      {
+        "id": 1,
+        "answer": "This is an answer"
+      },
+      {
+        "id": 2,
+        "answer": "This is an another answer"
+      }
+    ],
+    "submit": true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

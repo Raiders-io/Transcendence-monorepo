@@ -1,0 +1,39 @@
+info:
+  name: Update Me - nullify optional fields
+  type: http
+  seq: 3
+  tags:
+  - me
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: json
+    data: |-
+      {
+        "firstname": null,
+        "lastname": null,
+        "bio": null
+      }
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("fields are null", function() {
+        expect(res.body.firstname).to.equal(null);
+        expect(res.body.lastname).to.equal(null);
+        expect(res.body.bio).to.equal(null);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

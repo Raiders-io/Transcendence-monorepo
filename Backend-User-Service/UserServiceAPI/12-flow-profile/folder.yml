@@ -1,0 +1,6 @@
+info:
+  name: Flow - Profile update
+  type: folder
+  seq: 12
+docs: |-
+  Changes the username, then checks propagation on the public routes.

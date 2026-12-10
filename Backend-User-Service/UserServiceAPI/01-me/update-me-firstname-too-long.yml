@@ -1,0 +1,30 @@
+info:
+  name: Update Me - firstname too long (422)
+  type: http
+  seq: 13
+  tags:
+  - me
+  - negative
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: json
+    data: |-
+      { "firstname": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" }
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '422'
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 422.
+
+  31 characters, max 30.

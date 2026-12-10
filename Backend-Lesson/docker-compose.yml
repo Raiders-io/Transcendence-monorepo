@@ -1,0 +1,72 @@
+services:
+  lesson-api:
+    image: lesson-api:local
+    container_name: lesson-api
+    build:
+      context: ./Lesson-service/
+    ports:
+      - "${PORT}:3333"
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: ${DB_CONNECTION:?}
+      DB_HOST: ${DB_HOST:?}
+      DB_PORT: ${DB_PORT:?}
+      DB_USER: ${DB_USER:?}
+      DB_PASSWORD: ${DB_PASSWORD:?}
+      DB_DATABASE: ${DB_DATABASE:?}
+      TZ: ${TZ:?}
+      PORT: 3333
+      HOST: ${HOST:?}
+      NODE_ENV: ${NODE_ENV:?}
+      LOG_LEVEL: ${LOG_LEVEL:?}
+      APP_KEY: ${APP_KEY:?}
+      APP_URL: ${APP_URL:?}
+      SESSION_DRIVER: ${SESSION_DRIVER:?}
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:?}
+      FILE_SERVICE_URL: ${FILE_SERVICE_URL:?}
+      FILE_VERIFY_ROUTE_URL: ${FILE_VERIFY_ROUTE_URL:?}
+      USER_SERVICE_URL: ${USER_SERVICE_URL:?}
+      REDIS_HOST: ${REDIS_HOST:?}
+      REDIS_PORT: ${REDIS_PORT:?}
+      CONSUMER_NAME: ${CONSUMER_NAME:?}
+      CONSUMER_GROUP: ${CONSUMER_GROUP:?}
+      TAG_FILE: ${TAG_FILE}
+    networks:
+      - default-network
+      - monitoring-network
+      - api-network
+    restart: unless-stopped
+
+  postgresql:
+    container_name: lesson-db
+    image: postgres:18.4-alpine3.23
+
+    environment:
+      POSTGRES_USER: ${DB_USER:?}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: ${DB_DATABASE:?}
+      POSTGRES_PORT: ${DB_PORT:?}
+    volumes:
+      - pg-data:/var/lib/postgresql/18/docker
+    networks:
+      - default-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready", "-d", "${DB_DATABASE}"]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  pg-data:
+networks:
+  default-network:
+    driver: bridge
+    internal: true
+  api-network:
+    external: true
+  monitoring-network:
+    external: true

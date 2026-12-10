@@ -1,0 +1,30 @@
+info:
+  name: Decline request - unknown (404)
+  type: http
+  seq: 14
+  tags:
+  - friends
+  - negative
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me/friends/requests/{{unknownId}}/decline'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+  scripts:
+  - type: tests
+    code: |-
+      test("error code is E_FRIENDSHIP_NOT_FOUND", function() {
+        expect(JSON.stringify(res.body)).to.include("E_FRIENDSHIP_NOT_FOUND");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me/friends/requests/{{unknownId}}/decline`
+
+  Auth: Bearer token (`token`, user A). Expected status: 404.

@@ -1,0 +1,20 @@
+meta {
+  name: deleteSpecificQuestions
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/questions/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: [questionId]
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

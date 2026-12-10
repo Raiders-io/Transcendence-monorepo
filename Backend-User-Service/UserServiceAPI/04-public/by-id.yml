@@ -1,0 +1,35 @@
+info:
+  name: Profile by id
+  type: http
+  seq: 11
+  tags:
+  - public
+http:
+  method: GET
+  url: '{{baseUrl}}/{{userId}}'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("PublicUser", function() {
+        ["id","username","firstname","lastname","bio","currentStreak","longestStreak","lessonsCompletedCount","friendsCount","avatarUpdatedAt","backgroundUpdatedAt"]
+          .forEach(function(k) { expect(res.body).to.have.property(k); });
+        expect(res.body).to.not.have.property("lastExamDate");
+        expect(res.body).to.not.have.property("streakDoneToday");
+      });
+
+      test("id matches", function() {
+        expect(res.body.id).to.equal(bru.getEnvVar("userId"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/{{userId}}`
+
+  Auth: none. Expected status: 200.

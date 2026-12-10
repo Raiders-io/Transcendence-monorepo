@@ -1,0 +1,24 @@
+info:
+  name: A sends request (cancel path)
+  type: http
+  seq: 15
+  tags:
+  - flow
+  - friends
+http:
+  method: POST
+  url: '{{baseUrl}}/me/friends/requests/{{friendId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{baseUrl}}/me/friends/requests/{{friendId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

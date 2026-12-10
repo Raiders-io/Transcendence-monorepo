@@ -1,0 +1,24 @@
+info:
+  name: Friend status - invalid uuid (404)
+  type: http
+  seq: 16
+  tags:
+  - friends
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/me/friends/not-a-uuid'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/friends/not-a-uuid`
+
+  Auth: Bearer token (`token`, user A). Expected status: 404.

@@ -1,0 +1,75 @@
+services:
+  messaging-api:
+    image: messaging-api:local
+    container_name: messaging-api
+    build:
+      context: ./.
+      target: production # production or dev
+    environment:
+      - PORT=${PORT:?}
+      - HOST=${HOST:?}
+      - LOG_LEVEL=${LOG_LEVEL:?}
+      - APP_KEY=${APP_KEY:?}
+      - APP_URL=${APP_URL:?}
+      - AUTH_SERVICE_URL=${AUTH_SERVICE_URL:?}
+      - SESSION_DRIVER=${SESSION_DRIVER:?}
+      - DB_HOST=${DB_HOST:?}
+      - DB_PORT=${DB_PORT:?}
+      - DB_USER=${DB_USER:?}
+      - DB_PASSWORD=${DB_PASSWORD:?}
+      - DB_DATABASE=${DB_DATABASE:?}
+      - BROKER_REDIS_URL=${BROKER_REDIS_URL:?}
+      - BROKER_GROUP=${BROKER_GROUP:?}
+      - BROKER_CONSUMER=${BROKER_CONSUMER:?}
+    ports:
+      - "3334:${PORT:?}"
+    depends_on:
+      messaging-postgres:
+        condition: service_healthy
+      messaging-redis:
+        condition: service_healthy
+    networks:
+      - backend-messaging
+      - api-network
+
+  messaging-postgres:
+    image: postgres:18.4-alpine3.23
+    container_name: messaging-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    # ports:
+    #   - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/18/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 5s
+      start_period: 5s
+      retries: 10
+    networks:
+      - backend-messaging
+
+  messaging-redis:
+    image: redis:7-alpine
+    container_name: messaging-redis
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - backend-messaging
+
+networks:
+  backend-messaging:
+    driver: bridge
+    internal: true
+  api-network:
+    external: true
+
+volumes:
+  postgres_data:

@@ -1,0 +1,38 @@
+info:
+  name: Completed lessons
+  type: http
+  seq: 1
+  tags:
+  - lessons
+http:
+  method: GET
+  url: '{{baseUrl}}/me/lessons/completed?page=1&limit=20'
+  params:
+  - name: page
+    value: '1'
+    type: query
+  - name: limit
+    value: '20'
+    type: query
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("paginated", function() {
+        expect(res.body).to.have.property("meta");
+        expect(res.body).to.have.property("data").that.is.an("array");
+        ["total","perPage","currentPage","lastPage","firstPage"].forEach(function(k) { expect(res.body.meta).to.have.property(k); });
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/lessons/completed`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

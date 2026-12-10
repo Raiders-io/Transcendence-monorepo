@@ -1,0 +1,51 @@
+info:
+  name: Update Me - profile fields
+  type: http
+  seq: 2
+  tags:
+  - me
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: json
+    data: |-
+      {
+        "username": "{{rndUsername}}",
+        "firstname": "Alice",
+        "lastname": "Martin",
+        "bio": "Hello from Bruno"
+      }
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: before-request
+    code: |-
+      bru.setVar("rndUsername", "u_" + Date.now().toString(36).slice(-10));
+  - type: after-response
+    code: |-
+      if (res.status === 200) { bru.setEnvVar("username", res.body.username); }
+  - type: tests
+    code: |-
+      test("returns updated Me", function() {
+        ["id","username","firstname","lastname","bio","currentStreak","longestStreak","lessonsCompletedCount","friendsCount","avatarUpdatedAt","backgroundUpdatedAt","lastExamDate","streakDoneToday"]
+          .forEach(function(k) { expect(res.body).to.have.property(k); });
+      });
+
+      test("username applied", function() {
+        expect(res.body.username).to.equal(bru.getVar("rndUsername"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  Publishes `user.data.updated` and `user.username.updated`. Username: `[a-z0-9_]`, max 20, lower-cased, not reserved.

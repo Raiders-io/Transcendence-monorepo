@@ -1,0 +1,33 @@
+info:
+  name: Get Me - invalid token (401)
+  type: http
+  seq: 16
+  tags:
+  - me
+  - auth
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/me'
+  auth:
+    type: bearer
+    token: not-a-real-token
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '401'
+  scripts:
+  - type: tests
+    code: |-
+      test("message", function() {
+        expect(res.body.message).to.equal("Invalid token");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me`
+
+  Auth: Bearer token (fixed invalid value). Expected status: 401.
+
+  An Auth Service outage also returns `Invalid token` (no timeout on token verification).

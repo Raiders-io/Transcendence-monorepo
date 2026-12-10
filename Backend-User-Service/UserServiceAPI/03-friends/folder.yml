@@ -1,0 +1,6 @@
+info:
+  name: Friends
+  type: folder
+  seq: 5
+docs: |-
+  One row per pair, direction `user_id` (initiator) -> `friend_id`, status `pending` | `accepted`. Put the other user's UUID in `friendId` / `askingId`.

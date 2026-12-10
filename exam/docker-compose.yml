@@ -1,0 +1,68 @@
+services:
+  exam-api:
+    image: exam-api:local
+    container_name: exam-api
+    build:
+      context: ./backend/
+      target: production # production or dev
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: ${DB_CONNECTION}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE: ${DB_DATABASE}
+      TZ: ${TZ}
+      PORT: 3333
+      HOST: ${HOST}
+      NODE_ENV: ${NODE_ENV}
+      LOG_LEVEL: ${LOG_LEVEL}
+      APP_KEY: ${APP_KEY}
+      APP_URL: ${APP_URL}
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL}
+      SESSION_DRIVER: ${SESSION_DRIVER}
+      REDIS_HOST: ${REDIS_HOST}
+      REDIS_PORT: ${REDIS_PORT}
+      CONSUMER_GROUP: ${CONSUMER_GROUP}
+      CONSUMER_NAME: ${CONSUMER_NAME}
+    networks:
+      - default-network
+      - api-network
+
+  postgresql:
+    container_name: exam-postgres
+    image: postgres:18.4-alpine3.23
+    # ports:
+    #   - "5432:5432" #TODO : Expose port only in dev mode, not in production
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_PORT: ${DB_PORT}
+    volumes:
+      - postgresql-data:/var/lib/postgresql
+    networks:
+      - default-network
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready", "-U", "${DB_USER}", "-d", "${DB_DATABASE}"]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  default-network:
+    driver: bridge
+    internal: true
+  api-network:
+    external: true
+  monitoring-network:
+    external: true
+
+volumes:
+  postgresql-data:

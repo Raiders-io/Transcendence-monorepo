@@ -1,0 +1,61 @@
+info:
+  name: Search users
+  type: http
+  seq: 1
+  tags:
+  - smoke
+  - public
+  - search
+http:
+  method: GET
+  url: '{{baseUrl}}/search?query=ali&page=1&limit=20&sortBy=title&direction=asc'
+  params:
+  - name: query
+    value: ali
+    type: query
+  - name: page
+    value: '1'
+    type: query
+  - name: limit
+    value: '20'
+    type: query
+  - name: sortBy
+    value: title
+    type: query
+  - name: direction
+    value: asc
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("paginated", function() {
+        expect(res.body).to.have.property("meta");
+        expect(res.body).to.have.property("data").that.is.an("array");
+        ["total","perPage","currentPage","lastPage","firstPage"].forEach(function(k) { expect(res.body.meta).to.have.property(k); });
+      });
+
+      test("items are PublicUser", function() {
+        if (res.body.data.length) {
+          ["id","username","firstname","lastname","bio","currentStreak","longestStreak","lessonsCompletedCount","friendsCount","avatarUpdatedAt","backgroundUpdatedAt"]
+            .forEach(function(k) { expect(res.body.data[0]).to.have.property(k); });
+          expect(res.body.data[0]).to.not.have.property("lastExamDate");
+          expect(res.body.data[0]).to.not.have.property("streakDoneToday");
+        }
+      });
+
+      test("usernames start with query", function() {
+        res.body.data.forEach(function(u) { expect(u.username.indexOf("ali")).to.equal(0); });
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 200.

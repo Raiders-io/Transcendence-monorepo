@@ -1,0 +1,38 @@
+name: local
+variables:
+  - name: baseUrl
+    value: https://localhost:4443/api/v1/profile
+  - name: metricsUrl
+    value: https://localhost:4443/private/profile/metrics
+  - name: PROTOCOL
+    value: https
+  - name: HOST
+    value: localhost
+  - name: PORT
+    value: "4443"
+  - name: lessonServiceUrl
+    value: https://localhost:4443
+  - name: email
+    value: fada@example.com
+  - name: password
+    value: password123
+  - name: userId
+    value: 00000000-0000-4000-8000-000000000000
+  - name: username
+    value: alice
+  - name: lessonId
+    value: 00000000-0000-4000-8000-000000000000
+  - name: friendId
+    value: 00000000-0000-4000-8000-000000000000
+  - name: askingId
+    value: 00000000-0000-4000-8000-000000000000
+  - name: unknownId
+    value: ffffffff-ffff-4fff-8fff-ffffffffffff
+  - secret: true
+    name: token
+    disabled: true
+    description: ""
+  - secret: true
+    name: tokenB
+    disabled: true
+    description: ""

@@ -1,0 +1,26 @@
+info:
+  name: Verify - invalid token
+  type: http
+  seq: 8
+  tags:
+  - auth
+  - negative
+http:
+  method: GET
+  url: '{{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify'
+  auth:
+    type: bearer
+    token: invalid.token.value
+runtime:
+  scripts:
+  - type: tests
+    code: |-
+      test("rejected with 4xx", function() {
+        expect(res.status).to.be.within(400, 499);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify`
+
+  Auth: Bearer token (fixed invalid value). Expected status: see tests.

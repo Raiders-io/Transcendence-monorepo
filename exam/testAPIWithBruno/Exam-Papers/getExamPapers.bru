@@ -1,0 +1,16 @@
+meta {
+  name: getExamPapers
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/exam-papers
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

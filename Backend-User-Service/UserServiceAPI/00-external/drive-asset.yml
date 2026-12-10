@@ -1,0 +1,25 @@
+info:
+  name: Drive - serve asset key (public)
+  type: http
+  seq: 3
+  tags:
+  - infra
+  - security
+http:
+  method: GET
+  url: '{{baseUrl}}/assets/avatars/{{userId}}-0.webp'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/assets/avatars/{{userId}}-0.webp`
+
+  Auth: none. Expected status: 404.
+
+  `drive.fs.serve` serves any storage key without the cache headers. Replace with a real key `avatars/<userId>-<timestamp>.webp` (200 expected, hence the risk).

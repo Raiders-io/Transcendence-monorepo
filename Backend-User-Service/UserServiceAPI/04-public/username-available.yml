@@ -1,0 +1,36 @@
+info:
+  name: Username available - free
+  type: http
+  seq: 17
+  tags:
+  - public
+  - username
+http:
+  method: GET
+  url: '{{baseUrl}}/username/available?username={{rndUsername}}'
+  params:
+  - name: username
+    value: '{{rndUsername}}'
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: before-request
+    code: |-
+      bru.setVar("rndUsername", "u_" + Date.now().toString(36).slice(-10));
+  - type: tests
+    code: |-
+      test("available", function() {
+        expect(res.body.available).to.equal(true);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/username/available`
+
+  Auth: none. Expected status: 200.

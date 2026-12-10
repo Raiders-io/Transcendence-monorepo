@@ -1,0 +1,29 @@
+info:
+  name: Search users - sort updated_at
+  type: http
+  seq: 4
+  tags:
+  - public
+  - search
+http:
+  method: GET
+  url: '{{baseUrl}}/search?sortBy=updated_at'
+  params:
+  - name: sortBy
+    value: updated_at
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 200.
+
+  Known issue from the docs: `updated_at` actually sorts on `users.created_at`.

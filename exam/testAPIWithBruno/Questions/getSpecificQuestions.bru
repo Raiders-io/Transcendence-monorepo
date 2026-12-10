@@ -1,0 +1,20 @@
+meta {
+  name: getSpecificQuestions
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/questions/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: [questionId]
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

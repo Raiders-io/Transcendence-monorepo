@@ -1,0 +1,6 @@
+info:
+  name: Flow - Lesson subscription
+  type: folder
+  seq: 11
+docs: |-
+  `lessonId` must exist in the Lesson Service and must not be yours. Depends on the Lesson Service (503 if it is down).

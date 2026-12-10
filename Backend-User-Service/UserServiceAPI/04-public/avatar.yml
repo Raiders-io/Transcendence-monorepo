@@ -1,0 +1,38 @@
+info:
+  name: Avatar (webp)
+  type: http
+  seq: 13
+  tags:
+  - public
+  - assets
+http:
+  method: GET
+  url: '{{baseUrl}}/{{userId}}/avatar'
+  headers:
+  - name: Accept
+    value: image/webp
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("webp", function() {
+        expect(res.getHeader("content-type")).to.include("image/webp");
+      });
+
+      test("cache-control", function() {
+        expect(res.getHeader("cache-control")).to.include("max-age=300");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/{{userId}}/avatar`
+
+  Auth: none. Expected status: 200.
+
+  Requires an uploaded avatar (otherwise 404 `E_USER_ASSET_NOT_FOUND`).

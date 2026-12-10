@@ -1,0 +1,37 @@
+info:
+  name: Update Me - background only
+  type: http
+  seq: 7
+  tags:
+  - me
+  - assets
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: multipart-form
+    data:
+    - name: background
+      type: file
+      value:
+      - fixtures/background.png
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("backgroundUpdatedAt set", function() {
+        expect(res.body.backgroundUpdatedAt).to.not.equal(null);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

@@ -1,0 +1,30 @@
+info:
+  name: B lists received requests
+  type: http
+  seq: 4
+  tags:
+  - flow
+  - friends
+http:
+  method: GET
+  url: '{{baseUrl}}/me/friends/requests'
+  auth:
+    type: bearer
+    token: '{{tokenB}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("contains A", function() {
+        expect(JSON.stringify(res.body)).to.include(bru.getEnvVar("userId"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/friends/requests`
+
+  Auth: Bearer token (`tokenB`, user B). Expected status: 200.

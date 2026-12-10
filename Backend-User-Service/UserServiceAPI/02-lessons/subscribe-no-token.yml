@@ -1,0 +1,24 @@
+info:
+  name: Subscribe - missing token (401)
+  type: http
+  seq: 9
+  tags:
+  - lessons
+  - auth
+  - negative
+http:
+  method: POST
+  url: '{{baseUrl}}/me/lessons/{{lessonId}}/subscribe'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '401'
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{baseUrl}}/me/lessons/{{lessonId}}/subscribe`
+
+  Auth: none. Expected status: 401.

@@ -1,0 +1,40 @@
+info:
+  name: Update Me - avatar too small (422)
+  type: http
+  seq: 8
+  tags:
+  - me
+  - assets
+  - negative
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: multipart-form
+    data:
+    - name: avatar
+      type: file
+      value:
+      - fixtures/avatar-too-small.png
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '422'
+  scripts:
+  - type: tests
+    code: |-
+      test("error code is E_AVATAR_RESOLUTION_TOO_LOW", function() {
+        expect(JSON.stringify(res.body)).to.include("E_AVATAR_RESOLUTION_TOO_LOW");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 422.
+
+  Minimum 200x200 px.

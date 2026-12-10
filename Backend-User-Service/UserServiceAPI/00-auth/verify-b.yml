@@ -1,0 +1,35 @@
+info:
+  name: Verify B
+  type: http
+  seq: 6
+  tags:
+  - auth
+  - setup
+http:
+  method: GET
+  url: '{{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify'
+  auth:
+    type: bearer
+    token: '{{tokenB}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: after-response
+    code: |-
+      if (res.status === 200 && res.body && res.body.data) { bru.setEnvVar("friendId", res.body.data.userId); }
+  - type: tests
+    code: |-
+      test("returns data.userId", function() {
+        expect(res.body.data.userId).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify`
+
+  Auth: Bearer token (`tokenB`, user B). Expected status: 200.
+
+  Stores `friendId` (user B) for the friends scenario.

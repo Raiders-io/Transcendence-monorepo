@@ -1,0 +1,25 @@
+info:
+  name: Verify - missing token
+  type: http
+  seq: 7
+  tags:
+  - auth
+  - negative
+http:
+  method: GET
+  url: '{{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify'
+  auth:
+    type: none
+runtime:
+  scripts:
+  - type: tests
+    code: |-
+      test("rejected with 4xx", function() {
+        expect(res.status).to.be.within(400, 499);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify`
+
+  Auth: none. Expected status: see tests.

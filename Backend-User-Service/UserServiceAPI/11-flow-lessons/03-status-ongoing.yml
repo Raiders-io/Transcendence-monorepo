@@ -1,0 +1,32 @@
+info:
+  name: Status is ongoing
+  type: http
+  seq: 3
+  tags:
+  - flow
+  - lessons
+http:
+  method: GET
+  url: '{{baseUrl}}/me/lessons/{{lessonId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("ongoing or completed", function() {
+        expect(["ongoing","completed"]).to.include(res.body);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/lessons/{{lessonId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  `completed` takes precedence over `ongoing` if the lesson was already finished.

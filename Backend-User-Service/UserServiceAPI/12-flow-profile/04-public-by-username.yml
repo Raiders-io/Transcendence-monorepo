@@ -1,0 +1,29 @@
+info:
+  name: Public profile by new username
+  type: http
+  seq: 4
+  tags:
+  - flow
+  - profile
+http:
+  method: GET
+  url: '{{baseUrl}}/u/{{rndUsername}}'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("same id", function() {
+        expect(res.body.id).to.equal(bru.getEnvVar("userId"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/u/{{rndUsername}}`
+
+  Auth: none. Expected status: 200.

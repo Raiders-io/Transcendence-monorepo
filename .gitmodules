@@ -1,0 +1,24 @@
+[submodule "deployment"]
+	path = deployment
+	url = git@github.com:Raiders-io/deployment
+[submodule "Backend-Lesson"]
+	path = Backend-Lesson
+	url = git@github.com:Raiders-io/Backend-Lesson
+[submodule "ObjectStorage"]
+	path = ObjectStorage
+	url = git@github.com:Raiders-io/ObjectStorage
+[submodule "Backend-Messaging-Service"]
+	path = Backend-Messaging-Service
+	url = git@github.com:Raiders-io/Backend-Messaging-Service.git
+[submodule "Backend_Auth-Service"]
+	path = Backend_Auth-Service
+	url = git@github.com:Raiders-io/Backend_Auth-Service.git
+[submodule "Backend-User-Service"]
+	path = Backend-User-Service
+	url = git@github.com:Raiders-io/Backend-User-Service
+[submodule "exam"]
+	path = exam
+	url = git@github.com:Raiders-io/exam
+[submodule "Message-Broker"]
+  path = Message-Broker
+  url = git@github.com:Raiders-io/Message-Broker.git

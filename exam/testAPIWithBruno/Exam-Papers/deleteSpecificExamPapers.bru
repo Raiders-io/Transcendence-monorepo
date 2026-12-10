@@ -1,0 +1,20 @@
+meta {
+  name: deleteSpecificExamPapers
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/exam-papers/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: [examPaperId]
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

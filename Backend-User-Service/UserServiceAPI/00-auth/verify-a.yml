@@ -1,0 +1,36 @@
+info:
+  name: Verify A
+  type: http
+  seq: 5
+  tags:
+  - smoke
+  - auth
+  - setup
+http:
+  method: GET
+  url: '{{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: after-response
+    code: |-
+      if (res.status === 200 && res.body && res.body.data) { bru.setEnvVar("userId", res.body.data.userId); }
+  - type: tests
+    code: |-
+      test("returns data.userId", function() {
+        expect(res.body.data.userId).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/verify`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  Called by the User Service on every `/me` route. Stores `userId` (user A).

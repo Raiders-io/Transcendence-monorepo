@@ -1,0 +1,6 @@
+info:
+  name: Flow - Friends lifecycle
+  type: folder
+  seq: 10
+docs: |-
+  Ordered scenario with two users. `token` = user A, `tokenB` = user B. `userId` = A's id, `friendId` = B's id. Run the whole folder: `bru run 10-flow-friends --env local`.

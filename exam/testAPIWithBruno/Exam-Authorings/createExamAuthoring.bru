@@ -1,0 +1,40 @@
+meta {
+  name: createExamAuthoring
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/exam-authorings
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Exam title",
+    "lesson_related_id": "f03fbcc1-cf10-4472-a0f6-8a7b9512223d",
+    "questions": [
+      {
+        "id": 1,
+        "position": 2,
+        "points": 5
+      },
+      {
+        "id": 2,
+        "position": 3,
+        "points": 5
+      },
+      {
+        "id": 3,
+        "position": 4,
+        "points": 10
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

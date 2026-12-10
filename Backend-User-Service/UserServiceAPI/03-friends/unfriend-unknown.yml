@@ -1,0 +1,30 @@
+info:
+  name: Remove friend - unknown (404)
+  type: http
+  seq: 15
+  tags:
+  - friends
+  - negative
+http:
+  method: DELETE
+  url: '{{baseUrl}}/me/friends/{{unknownId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+  scripts:
+  - type: tests
+    code: |-
+      test("error code is E_FRIENDSHIP_NOT_FOUND", function() {
+        expect(JSON.stringify(res.body)).to.include("E_FRIENDSHIP_NOT_FOUND");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `DELETE {{baseUrl}}/me/friends/{{unknownId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 404.

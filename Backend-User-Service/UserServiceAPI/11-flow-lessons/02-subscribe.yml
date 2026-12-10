@@ -1,0 +1,30 @@
+info:
+  name: Subscribe
+  type: http
+  seq: 2
+  tags:
+  - flow
+  - lessons
+http:
+  method: POST
+  url: '{{baseUrl}}/me/lessons/{{lessonId}}/subscribe'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("row has lessonId", function() {
+        expect(JSON.stringify(res.body)).to.include(bru.getEnvVar("lessonId"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{baseUrl}}/me/lessons/{{lessonId}}/subscribe`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

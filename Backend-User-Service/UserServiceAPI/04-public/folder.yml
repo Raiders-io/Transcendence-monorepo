@@ -1,0 +1,6 @@
+info:
+  name: Public
+  type: folder
+  seq: 6
+docs: |-
+  Routes without authentication. `/search` and `/username/available` are rate-limited to 100 requests/minute.

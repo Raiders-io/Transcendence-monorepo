@@ -1,0 +1,32 @@
+info:
+  name: Background (webp)
+  type: http
+  seq: 15
+  tags:
+  - public
+  - assets
+http:
+  method: GET
+  url: '{{baseUrl}}/{{userId}}/background'
+  headers:
+  - name: Accept
+    value: image/webp
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("webp", function() {
+        expect(res.getHeader("content-type")).to.include("image/webp");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/{{userId}}/background`
+
+  Auth: none. Expected status: 200.

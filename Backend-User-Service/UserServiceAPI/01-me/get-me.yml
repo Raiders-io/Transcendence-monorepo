@@ -1,0 +1,50 @@
+info:
+  name: Get Me
+  type: http
+  seq: 1
+  tags:
+  - smoke
+  - me
+http:
+  method: GET
+  url: '{{baseUrl}}/me'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: after-response
+    code: |-
+      bru.setEnvVar("userId", res.body.id);
+      bru.setEnvVar("username", res.body.username);
+  - type: tests
+    code: |-
+      test("has Me shape", function() {
+        ["id","username","firstname","lastname","bio","currentStreak","longestStreak","lessonsCompletedCount","friendsCount","avatarUpdatedAt","backgroundUpdatedAt","lastExamDate","streakDoneToday"]
+          .forEach(function(k) { expect(res.body).to.have.property(k); });
+      });
+
+      test("id is a uuid", function() {
+        expect(res.body.id).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+      });
+
+      test("streak numbers are non-negative", function() {
+        expect(res.body.currentStreak).to.be.at.least(0);
+        expect(res.body.longestStreak).to.be.at.least(res.body.currentStreak);
+      });
+
+      test("streakDoneToday is boolean", function() {
+        expect(res.body.streakDoneToday).to.be.a("boolean");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  Creates the local row with a temporary username `user_<16 hex>` if it does not exist. Stores `userId` and `username` in the environment.

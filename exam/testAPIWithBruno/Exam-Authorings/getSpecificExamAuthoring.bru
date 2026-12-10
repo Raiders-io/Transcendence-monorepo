@@ -1,0 +1,20 @@
+meta {
+  name: getSpecificExamAuthoring
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/exam-authorings/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: [examId]
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

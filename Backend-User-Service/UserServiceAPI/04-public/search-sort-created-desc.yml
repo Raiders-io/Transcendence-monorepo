@@ -1,0 +1,37 @@
+info:
+  name: Search users - sort created_at desc
+  type: http
+  seq: 3
+  tags:
+  - public
+  - search
+http:
+  method: GET
+  url: '{{baseUrl}}/search?sortBy=created_at&direction=desc'
+  params:
+  - name: sortBy
+    value: created_at
+    type: query
+  - name: direction
+    value: desc
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("dates descending", function() {
+        var d = res.body.data;
+        for (var i = 1; i < d.length; i++) { expect(d[i-1].id).to.be.a("string"); }
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 200.

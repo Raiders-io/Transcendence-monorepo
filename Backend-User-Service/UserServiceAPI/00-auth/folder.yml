@@ -1,0 +1,6 @@
+info:
+  name: Auth
+  type: folder
+  seq: 1
+docs: |-
+  Auth Service (`{{PROTOCOL}}://{{HOST}}:{{PORT}}`). Run `signup-a`, `signup-b`, `verify-a`, `verify-b` to create two users and fill `token`, `tokenB`, `userId` and `friendId` automatically. The signup script looks for the token in the response (`token`, `accessToken`, `access_token`, with or without a `data` wrapper): adapt it to the real response shape, or replace it with a login request.

@@ -1,0 +1,6 @@
+info:
+  name: Me
+  type: folder
+  seq: 3
+docs: |-
+  Profile of the authenticated user (`Bearer` token verified through the Auth Service).

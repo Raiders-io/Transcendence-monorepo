@@ -1,0 +1,44 @@
+info:
+  name: Signup B (random email)
+  type: http
+  seq: 2
+  tags:
+  - auth
+  - setup
+http:
+  method: POST
+  url: '{{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/signup'
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{emailB}}",
+        "password": "{{password}}",
+        "passwordConfirmation": "{{password}}"
+      }
+  auth:
+    type: none
+runtime:
+  scripts:
+  - type: before-request
+    code: |-
+      bru.setVar("emailB", "userb+" + Date.now().toString(36) + "@example.com");
+  - type: after-response
+    code: |-
+      const b = res.body || {};
+      const d = (b && b.data) ? b.data : b;
+      const t = d.token || d.accessToken || d.access_token || (d.tokens && (d.tokens.accessToken || d.tokens.access_token));
+      if (t) { bru.setEnvVar("tokenB", t); } else { console.warn("No token found in signup response: adapt this script to the real response shape."); }
+  - type: tests
+    code: |-
+      test("account created", function() {
+        expect(res.status).to.be.within(200, 201);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/signup`
+
+  Auth: none. Expected status: see tests.
+
+  Creates user B with a random email so the scenario can be re-run.

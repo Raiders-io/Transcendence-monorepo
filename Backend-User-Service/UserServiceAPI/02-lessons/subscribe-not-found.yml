@@ -1,0 +1,30 @@
+info:
+  name: Subscribe - lesson not found (404)
+  type: http
+  seq: 8
+  tags:
+  - lessons
+  - negative
+http:
+  method: POST
+  url: '{{baseUrl}}/me/lessons/{{unknownId}}/subscribe'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+  scripts:
+  - type: tests
+    code: |-
+      test("message", function() {
+        expect(res.body.message).to.include("not found");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{baseUrl}}/me/lessons/{{unknownId}}/subscribe`
+
+  Auth: Bearer token (`token`, user A). Expected status: 404.

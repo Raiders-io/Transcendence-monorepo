@@ -1,0 +1,29 @@
+info:
+  name: Profile by id - unknown (404)
+  type: http
+  seq: 12
+  tags:
+  - public
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/{{unknownId}}'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+  scripts:
+  - type: tests
+    code: |-
+      test("error code is E_USER_NOT_FOUND", function() {
+        expect(JSON.stringify(res.body)).to.include("E_USER_NOT_FOUND");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/{{unknownId}}`
+
+  Auth: none. Expected status: 404.

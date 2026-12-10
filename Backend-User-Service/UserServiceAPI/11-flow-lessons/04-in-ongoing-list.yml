@@ -1,0 +1,34 @@
+info:
+  name: Appears in ongoing list
+  type: http
+  seq: 4
+  tags:
+  - flow
+  - lessons
+http:
+  method: GET
+  url: '{{baseUrl}}/me/lessons/ongoing?limit=50'
+  params:
+  - name: limit
+    value: '50'
+    type: query
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("listed", function() {
+        expect(JSON.stringify(res.body.data)).to.include(bru.getEnvVar("lessonId"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/lessons/ongoing`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

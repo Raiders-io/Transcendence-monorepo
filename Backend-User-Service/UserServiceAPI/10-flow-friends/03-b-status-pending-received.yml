@@ -1,0 +1,30 @@
+info:
+  name: B sees pending_received
+  type: http
+  seq: 3
+  tags:
+  - flow
+  - friends
+http:
+  method: GET
+  url: '{{baseUrl}}/me/friends/{{userId}}'
+  auth:
+    type: bearer
+    token: '{{tokenB}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("pending_received", function() {
+        expect(res.body).to.equal("pending_received");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/friends/{{userId}}`
+
+  Auth: Bearer token (`tokenB`, user B). Expected status: 200.

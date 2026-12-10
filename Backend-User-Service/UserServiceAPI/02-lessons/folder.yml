@@ -1,0 +1,6 @@
+info:
+  name: Lessons
+  type: folder
+  seq: 4
+docs: |-
+  Local progress (`lesson_completeds`, `lesson_ongoings`). Subscribe/unsubscribe go through the Lesson Service (5 s timeout).

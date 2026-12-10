@@ -1,0 +1,30 @@
+info:
+  name: Send request to self (400)
+  type: http
+  seq: 11
+  tags:
+  - friends
+  - negative
+http:
+  method: POST
+  url: '{{baseUrl}}/me/friends/requests/{{userId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '400'
+  scripts:
+  - type: tests
+    code: |-
+      test("error code is E_CANNOT_FRIEND_SELF", function() {
+        expect(JSON.stringify(res.body)).to.include("E_CANNOT_FRIEND_SELF");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{baseUrl}}/me/friends/requests/{{userId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 400.

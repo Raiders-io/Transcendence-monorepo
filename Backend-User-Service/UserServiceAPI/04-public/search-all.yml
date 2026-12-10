@@ -1,0 +1,33 @@
+info:
+  name: Search users - no query
+  type: http
+  seq: 2
+  tags:
+  - public
+  - search
+http:
+  method: GET
+  url: '{{baseUrl}}/search'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("paginated", function() {
+        expect(res.body).to.have.property("meta");
+        expect(res.body).to.have.property("data").that.is.an("array");
+        ["total","perPage","currentPage","lastPage","firstPage"].forEach(function(k) { expect(res.body.meta).to.have.property(k); });
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 200.
+
+  Without `query`, returns all users (sorted by `title` asc by default).

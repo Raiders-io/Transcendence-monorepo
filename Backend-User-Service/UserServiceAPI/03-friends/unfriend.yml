@@ -1,0 +1,23 @@
+info:
+  name: Remove friend
+  type: http
+  seq: 10
+  tags:
+  - friends
+http:
+  method: DELETE
+  url: '{{baseUrl}}/me/friends/{{friendId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+settings:
+  encodeUrl: true
+docs: |-
+  `DELETE {{baseUrl}}/me/friends/{{friendId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

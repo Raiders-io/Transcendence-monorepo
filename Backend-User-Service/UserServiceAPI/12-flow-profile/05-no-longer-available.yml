@@ -1,0 +1,33 @@
+info:
+  name: Username is now taken
+  type: http
+  seq: 5
+  tags:
+  - flow
+  - profile
+http:
+  method: GET
+  url: '{{baseUrl}}/username/available?username={{rndUsername}}'
+  params:
+  - name: username
+    value: '{{rndUsername}}'
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("taken", function() {
+        expect(res.body.available).to.equal(false);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/username/available`
+
+  Auth: none. Expected status: 200.

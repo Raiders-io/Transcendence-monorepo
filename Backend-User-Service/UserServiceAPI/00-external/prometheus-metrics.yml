@@ -1,0 +1,30 @@
+info:
+  name: Prometheus metrics
+  type: http
+  seq: 2
+  tags:
+  - infra
+http:
+  method: GET
+  url: '{{metricsUrl}}'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("prometheus text format", function() {
+        expect(String(res.body)).to.include("# HELP");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{metricsUrl}}`
+
+  Auth: none. Expected status: 200.
+
+  `/private/profile/metrics`: the IP allow-list is empty, so it is not protected at application level. Block it at the reverse proxy.

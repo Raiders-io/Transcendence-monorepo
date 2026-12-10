@@ -1,0 +1,23 @@
+info:
+  name: Decline request
+  type: http
+  seq: 9
+  tags:
+  - friends
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me/friends/requests/{{askingId}}/decline'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me/friends/requests/{{askingId}}/decline`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

@@ -1,0 +1,23 @@
+info:
+  name: Unsubscribe from lesson
+  type: http
+  seq: 10
+  tags:
+  - lessons
+http:
+  method: DELETE
+  url: '{{baseUrl}}/me/lessons/{{lessonId}}/unsubscribe'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '204'
+settings:
+  encodeUrl: true
+docs: |-
+  `DELETE {{baseUrl}}/me/lessons/{{lessonId}}/unsubscribe`
+
+  Auth: Bearer token (`token`, user A). Expected status: 204.

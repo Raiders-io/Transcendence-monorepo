@@ -1,0 +1,29 @@
+info:
+  name: Requests sent
+  type: http
+  seq: 3
+  tags:
+  - friends
+http:
+  method: GET
+  url: '{{baseUrl}}/me/friends/requests/sent'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("array", function() {
+        expect(res.body).to.be.an("array");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/friends/requests/sent`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

@@ -1,0 +1,32 @@
+meta {
+  name: createQuestion
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/questions
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Question title",
+    "questionType": "DEFAULT",
+    "goodAnswers": [
+      "answer 1",
+      "2",
+      " 3 "
+    ],
+    "badAnswers": [
+      "false",
+      "bad"
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,31 @@
+info:
+  name: Relationship status - self
+  type: http
+  seq: 7
+  tags:
+  - friends
+http:
+  method: GET
+  url: '{{baseUrl}}/me/friends/{{userId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("self", function() {
+        expect(res.body).to.equal("self");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/friends/{{userId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  Requires `userId` to be set (run Get Me first).

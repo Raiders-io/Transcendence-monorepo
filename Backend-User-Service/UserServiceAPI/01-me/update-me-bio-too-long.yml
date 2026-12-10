@@ -1,0 +1,34 @@
+info:
+  name: Update Me - bio too long (422)
+  type: http
+  seq: 14
+  tags:
+  - me
+  - negative
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: json
+    data: |-
+      { "bio": "x" }
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '422'
+  scripts:
+  - type: before-request
+    code: |-
+      req.setBody({ bio: "x".repeat(5001) });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 422.
+
+  The body is replaced by a `bio` of 5001 characters (max 5000).

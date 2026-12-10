@@ -1,0 +1,33 @@
+info:
+  name: Username available - invalid
+  type: http
+  seq: 19
+  tags:
+  - public
+  - username
+http:
+  method: GET
+  url: '{{baseUrl}}/username/available?username=bad%20name!'
+  params:
+  - name: username
+    value: bad name!
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("not available", function() {
+        expect(res.body.available).to.equal(false);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/username/available`
+
+  Auth: none. Expected status: 200.

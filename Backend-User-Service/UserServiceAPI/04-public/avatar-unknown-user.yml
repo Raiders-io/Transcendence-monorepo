@@ -1,0 +1,30 @@
+info:
+  name: Avatar - unknown user (404)
+  type: http
+  seq: 14
+  tags:
+  - public
+  - assets
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/{{unknownId}}/avatar'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+  scripts:
+  - type: tests
+    code: |-
+      test("error code is E_USER_NOT_FOUND", function() {
+        expect(JSON.stringify(res.body)).to.include("E_USER_NOT_FOUND");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/{{unknownId}}/avatar`
+
+  Auth: none. Expected status: 404.

@@ -1,0 +1,20 @@
+meta {
+  name: getSpecificExamPapers
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/exam-papers/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: [examPaperId]
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

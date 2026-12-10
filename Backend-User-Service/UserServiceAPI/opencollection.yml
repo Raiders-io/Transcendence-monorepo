@@ -1,0 +1,50 @@
+opencollection: 1.0.0
+
+info:
+  name: UserServiceAPI
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+docs:
+  content: |-
+    # UserServiceAPI - Bruno collection (OpenCollection YAML)
+
+    Open the folder in Bruno 3+ (*Open Collection*) and select the `local` environment.
+
+    ## Environment variables
+
+    | Variable | Purpose |
+    | --- | --- |
+    | `token` (secret) | Bearer token for user A |
+    | `tokenB` (secret) | Bearer token for user B (friends flow) |
+    | `userId`, `username` | filled in automatically by `Get Me` |
+    | `friendId` | UUID of user B |
+    | `lessonId` | UUID of an existing lesson authored by someone else |
+    | `authServiceUrl`, `lessonServiceUrl` | direct calls to the services (External folder) |
+
+    ## CLI
+
+    ```bash
+    npm i -g @usebruno/cli
+    bru run --env local --env-var token=$TOKEN --env-var tokenB=$TOKEN_B
+    bru run 10-flow-friends --env local --env-var token=$TOKEN --env-var tokenB=$TOKEN_B
+    bru run --env local --tags=smoke --env-var token=$TOKEN
+    bru run --env local --tags=negative --env-var token=$TOKEN
+    bru run --env local --reporter-html report.html --reporter-junit report.xml --env-var token=$TOKEN
+    ```
+
+    Tags: `smoke`, `negative`, `flow`, `me`, `lessons`, `friends`, `public`, `search`, `assets`, `username`, `auth`, `external`, `infra`, `security`.
+
+    CLI note: auth is declared on each request (no inheritance from the folder) so that `bru run` stays reliable.
+  type: text/markdown
+bundled: false
+extensions: {}

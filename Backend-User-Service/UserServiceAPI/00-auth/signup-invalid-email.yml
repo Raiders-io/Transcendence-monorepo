@@ -1,0 +1,33 @@
+info:
+  name: Signup - invalid email
+  type: http
+  seq: 4
+  tags:
+  - auth
+  - negative
+http:
+  method: POST
+  url: '{{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/signup'
+  body:
+    type: json
+    data: |-
+      {
+        "email": "not-an-email",
+        "password": "{{password}}",
+        "passwordConfirmation": "{{password}}"
+      }
+  auth:
+    type: none
+runtime:
+  scripts:
+  - type: tests
+    code: |-
+      test("rejected with 4xx", function() {
+        expect(res.status).to.be.within(400, 499);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `POST {{PROTOCOL}}://{{HOST}}:{{PORT}}/auth/signup`
+
+  Auth: none. Expected status: see tests.

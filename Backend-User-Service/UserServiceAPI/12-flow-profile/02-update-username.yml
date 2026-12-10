@@ -1,0 +1,37 @@
+info:
+  name: Update username
+  type: http
+  seq: 2
+  tags:
+  - flow
+  - profile
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: json
+    data: |-
+      { "username": "{{rndUsername}}" }
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: after-response
+    code: |-
+      if (res.status === 200) { bru.setEnvVar("username", res.body.username); }
+  - type: tests
+    code: |-
+      test("applied", function() {
+        expect(res.body.username).to.equal(bru.getVar("rndUsername"));
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

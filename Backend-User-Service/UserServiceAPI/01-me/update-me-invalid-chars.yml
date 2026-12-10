@@ -1,0 +1,28 @@
+info:
+  name: Update Me - invalid characters (422)
+  type: http
+  seq: 11
+  tags:
+  - me
+  - negative
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: json
+    data: |-
+      { "username": "bad name!" }
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '422'
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 422.

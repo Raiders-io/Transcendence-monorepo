@@ -1,0 +1,28 @@
+info:
+  name: Search users - invalid sortBy (422)
+  type: http
+  seq: 8
+  tags:
+  - public
+  - search
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/search?sortBy=email'
+  params:
+  - name: sortBy
+    value: email
+    type: query
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '422'
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/search`
+
+  Auth: none. Expected status: 422.

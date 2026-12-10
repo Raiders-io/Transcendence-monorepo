@@ -1,0 +1,29 @@
+info:
+  name: Lesson status
+  type: http
+  seq: 4
+  tags:
+  - lessons
+http:
+  method: GET
+  url: '{{baseUrl}}/me/lessons/{{lessonId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("valid status", function() {
+        expect(["none","ongoing","completed"]).to.include(res.body);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/lessons/{{lessonId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

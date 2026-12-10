@@ -1,0 +1,29 @@
+info:
+  name: Lesson status - unknown lesson
+  type: http
+  seq: 5
+  tags:
+  - lessons
+http:
+  method: GET
+  url: '{{baseUrl}}/me/lessons/{{unknownId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("none", function() {
+        expect(res.body).to.equal("none");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/lessons/{{unknownId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

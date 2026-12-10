@@ -1,0 +1,30 @@
+info:
+  name: Get Me - missing token (401)
+  type: http
+  seq: 15
+  tags:
+  - me
+  - auth
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/me'
+  auth:
+    type: none
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '401'
+  scripts:
+  - type: tests
+    code: |-
+      test("message", function() {
+        expect(res.body.message).to.equal("Missing token");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me`
+
+  Auth: none. Expected status: 401.

@@ -1,0 +1,37 @@
+info:
+  name: Completed lessons - limit 5
+  type: http
+  seq: 2
+  tags:
+  - lessons
+http:
+  method: GET
+  url: '{{baseUrl}}/me/lessons/completed?page=1&limit=5'
+  params:
+  - name: page
+    value: '1'
+    type: query
+  - name: limit
+    value: '5'
+    type: query
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("perPage is 5", function() {
+        expect(res.body.meta.perPage).to.equal(5);
+        expect(res.body.data.length).to.be.at.most(5);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/lessons/completed`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

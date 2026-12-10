@@ -1,0 +1,23 @@
+info:
+  name: Cancel sent request
+  type: http
+  seq: 5
+  tags:
+  - friends
+http:
+  method: DELETE
+  url: '{{baseUrl}}/me/friends/requests/{{friendId}}'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+settings:
+  encodeUrl: true
+docs: |-
+  `DELETE {{baseUrl}}/me/friends/requests/{{friendId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.

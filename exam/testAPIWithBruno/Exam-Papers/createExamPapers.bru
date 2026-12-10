@@ -1,0 +1,22 @@
+meta {
+  name: createExamPapers
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{PROTOCOL}}://{{HOST}}:{{PORT}}/exam-papers
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "examId": 42
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

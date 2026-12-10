@@ -1,0 +1,44 @@
+info:
+  name: Update Me - avatar + background
+  type: http
+  seq: 5
+  tags:
+  - me
+  - assets
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: multipart-form
+    data:
+    - name: avatar
+      type: file
+      value:
+      - fixtures/avatar.png
+    - name: background
+      type: file
+      value:
+      - fixtures/background.png
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("asset timestamps set", function() {
+        expect(res.body.avatarUpdatedAt).to.not.equal(null);
+        expect(res.body.backgroundUpdatedAt).to.not.equal(null);
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  Avatar resized to 512x512, background to 1200x400, stored as WebP. Paths are relative to the collection root.

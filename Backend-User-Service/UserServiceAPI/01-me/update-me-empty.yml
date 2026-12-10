@@ -1,0 +1,36 @@
+info:
+  name: Update Me - empty body
+  type: http
+  seq: 4
+  tags:
+  - me
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me'
+  body:
+    type: json
+    data: |-
+      {}
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("still returns Me", function() {
+        ["id","username","firstname","lastname","bio","currentStreak","longestStreak","lessonsCompletedCount","friendsCount","avatarUpdatedAt","backgroundUpdatedAt","lastExamDate","streakDoneToday"]
+          .forEach(function(k) { expect(res.body).to.have.property(k); });
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  All fields are optional: an empty body must remain valid.

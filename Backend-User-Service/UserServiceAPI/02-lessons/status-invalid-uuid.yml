@@ -1,0 +1,26 @@
+info:
+  name: Lesson status - invalid uuid (404)
+  type: http
+  seq: 6
+  tags:
+  - lessons
+  - negative
+http:
+  method: GET
+  url: '{{baseUrl}}/me/lessons/not-a-uuid'
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '404'
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{baseUrl}}/me/lessons/not-a-uuid`
+
+  Auth: Bearer token (`token`, user A). Expected status: 404.
+
+  The router constrains `:lessonId` to a UUID: the route is not matched.

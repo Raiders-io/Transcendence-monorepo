@@ -1,0 +1,24 @@
+info:
+  name: B accepts A
+  type: http
+  seq: 6
+  tags:
+  - flow
+  - friends
+http:
+  method: PATCH
+  url: '{{baseUrl}}/me/friends/requests/{{userId}}/accept'
+  auth:
+    type: bearer
+    token: '{{tokenB}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+settings:
+  encodeUrl: true
+docs: |-
+  `PATCH {{baseUrl}}/me/friends/requests/{{userId}}/accept`
+
+  Auth: Bearer token (`tokenB`, user B). Expected status: 200.

@@ -1,0 +1,34 @@
+info:
+  name: Lesson - get lesson by id (direct)
+  type: http
+  seq: 1
+  tags:
+  - external
+http:
+  method: GET
+  url: '{{lessonServiceUrl}}/api/v1/lessons/byId/{{lessonId}}'
+  headers:
+  - name: Accept
+    value: application/json
+  auth:
+    type: bearer
+    token: '{{token}}'
+runtime:
+  assertions:
+  - expression: res.status
+    operator: eq
+    value: '200'
+  scripts:
+  - type: tests
+    code: |-
+      test("has authorId", function() {
+        expect(res.body).to.have.property("authorId");
+      });
+settings:
+  encodeUrl: true
+docs: |-
+  `GET {{lessonServiceUrl}}/api/v1/lessons/byId/{{lessonId}}`
+
+  Auth: Bearer token (`token`, user A). Expected status: 200.
+
+  This is the call made by `verify_lesson_middleware`. The `lessonId` must belong to another user than you to test subscribe.

@@ -1,0 +1,6 @@
+info:
+  name: External services
+  type: folder
+  seq: 2
+docs: |-
+  Direct calls to the services the User Service depends on (Lesson) and to technical endpoints. Adjust `lessonServiceUrl` in the environment: the service runs behind the docker network (`lesson-api:3333`).
